@@ -1,3 +1,6 @@
+BU LİNK SİTENİN SON HALİDİR EĞER SORUN YAŞANIRSA LÜTFEN YAZMAKTAN ÇEKİNMEYİN
+https://devredefteri-envanteri.netlify.app/ 
+
 # DevreDefteri — Gemini sürümü
 
 Fotoğraftan elektronik komponent tahmini için Netlify Function ve Gemini API bağlantısı içerir.
