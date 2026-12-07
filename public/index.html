@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevreDefteri — Raflar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--ink:#17251f;--muted:#78877f;--paper:#f4f6f2;--line:#e4eae4;--green:#1d6b50;--mint:#e2f0e7;--amber:#f5ead2;--red:#fae4df;--shadow:0 12px 32px #21372a0a}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px Manrope,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:220px 1fr}.sidebar{background:#fff;border-right:1px solid var(--line);padding:25px 17px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:10px;padding:5px 8px 28px;font-weight:800;font-size:17px;letter-spacing:-.5px}.brandmark{width:34px;height:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center;font-size:19px}.brand span{color:var(--green)}.navlabel{font-size:10px;color:#9aa49d;font-weight:800;letter-spacing:1px;padding:0 10px 9px}.navitem{background:#edf5ef;border-radius:10px;padding:11px 12px;color:var(--green);font-weight:800;display:flex;align-items:center;gap:11px}.sidebarfoot{margin-top:auto;border-top:1px solid var(--line);padding:17px 8px 0;color:var(--muted);font-size:11px;line-height:1.6}.main{width:min(1240px,100%);padding:36px 42px 60px;margin:auto}.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;color:var(--muted);font-size:12px}.topline b{color:var(--ink)}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}.eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:1.25px;margin-bottom:8px}.intro h1{margin:0 0 6px;font-size:29px;letter-spacing:-1px}.intro p{margin:0;color:var(--muted)}.primary,.secondary{border:0;background:var(--green);color:#fff;border-radius:10px;padding:11px 15px;font-weight:800}.primary:hover{background:#15543e}.secondary{background:white;color:var(--green);border:1px solid var(--line)}.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.formpanel{padding:18px 20px 20px;margin-bottom:23px}.paneltitle{margin-bottom:14px}.paneltitle h2{font-size:15px;margin:0}.paneltitle p{font-size:11px;color:var(--muted);margin:5px 0 0}.formgrid{display:grid;grid-template-columns:1.25fr 1fr .9fr 1fr .85fr auto;align-items:end;gap:9px}.field label{display:block;font-size:10px;font-weight:800;color:#63736a;margin-bottom:6px}.field input,.field select{width:100%;height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:#fbfcfa;outline:none;color:var(--ink)}.field input:focus,.field select:focus{border-color:#70a58c;box-shadow:0 0 0 3px #1d6b5015}.formgrid .primary{height:40px;white-space:nowrap}.racksection{background:#173f32;border-radius:18px;padding:23px;min-height:290px;box-shadow:0 15px 36px #16382b24}.rackhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:16px}.rackhead h2{color:#fff;font-size:19px;margin:0}.rackhead p{font-size:11px;color:#c0d4c9;margin:5px 0 0}.rackgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.rackcard{background:#f8faf6;border:1px solid #d5e3d9;border-radius:14px;padding:17px 19px;text-align:left;color:var(--ink);transition:.15s}.rackcard:hover,.rackcard:focus-visible{border-color:#a8ceb5;transform:translateY(-2px);outline:3px solid #d5ef7640}.racktop,.rackmeta{display:flex;justify-content:space-between;align-items:center}.racklabel{font-size:14px;font-weight:800}.rackicon{width:34px;height:34px;border-radius:10px;background:#e8f1e9;color:var(--green);display:grid;place-items:center;font-size:17px}.shelves{margin:14px 0 11px;display:grid;gap:6px}.shelfline{height:10px;border-radius:4px;background:linear-gradient(90deg,#d8e4dc 0 15%,#f0f4ef 15% 21%,#d8e4dc 21% 48%,#f0f4ef 48% 54%,#d8e4dc 54% 78%,#f0f4ef 78% 84%,#d8e4dc 84%);border-bottom:3px solid #abc2b1}.rackmeta{font-size:10px;color:var(--muted)}.rackmeta b{color:var(--ink)}.empty{grid-column:1/-1;color:#d9e7dd;text-align:center;padding:48px 15px;font-size:13px;line-height:1.8}.empty .primary{margin-top:13px}.detail{position:fixed;inset:0;background:#10231bb0;z-index:5;display:none;align-items:center;justify-content:center;padding:18px}.detail.open{display:flex}.detailbox{width:min(590px,100%);max-height:86vh;overflow:auto;background:#fff;border-radius:17px;box-shadow:0 24px 70px #0003}.detailhead{display:flex;justify-content:space-between;padding:21px 22px 16px;border-bottom:1px solid var(--line)}.detailhead h2{font-size:20px;margin:0}.detailhead p{font-size:12px;color:var(--muted);margin:5px 0 0}.close{border:1px solid var(--line);background:white;color:var(--muted);border-radius:9px;font-size:20px;width:35px;height:35px}.detailstats{display:flex;gap:10px;padding:15px 22px}.detailstat{flex:1;background:#f5f7f4;border-radius:10px;padding:10px 13px}.detailstat small{display:block;color:var(--muted);font-size:10px}.detailstat b{display:block;font-size:17px;margin-top:3px}.detailrows{padding:0 22px 20px}.detailrow{display:flex;align-items:center;gap:11px;border-top:1px solid #eef1ed;padding:12px 0}.particon{width:34px;height:34px;border-radius:9px;background:#eff5f0;display:grid;place-items:center;color:var(--green);flex:none}.partname{min-width:0;flex:1}.partname b{font-size:12px;display:block;overflow-wrap:anywhere}.partname small{font-size:10px;color:var(--muted);display:block;margin-top:4px}.qty{font:12px 'DM Mono',monospace;white-space:nowrap;margin-right:4px}.badge{font-size:9px;padding:4px 7px;border-radius:20px;font-weight:800;background:var(--mint);color:#276247}.badge.low{background:var(--amber);color:#8d6422}.badge.out{background:var(--red);color:#a14d3b}.deduct{background:#fff;border:1px solid var(--line);border-radius:8px;color:#65766b;padding:6px 9px;font-weight:800;white-space:nowrap}.deduct:hover{border-color:var(--green);color:var(--green)}.deduct.delete{border-color:#f0cfc7;color:#a14d3b;background:#fff8f6}.emptylist{padding:22px;border:1px dashed #dce4dd;border-radius:10px;color:var(--muted);font-size:12px;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173f32;color:white;padding:11px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:9;display:none}.toast.show{display:block}@media(max-width:1100px){.formgrid{grid-template-columns:repeat(3,1fr)}.formgrid .primary{grid-column:3;grid-row:2}}@media(max-width:700px){.app{display:block}.sidebar{display:none}.main{padding:22px 15px 42px}.topline{margin-bottom:23px}.intro{align-items:flex-start;flex-direction:column}.intro h1{font-size:25px}.intro .secondary{width:100%}.formgrid{grid-template-columns:1fr 1fr}.formgrid .primary{grid-column:auto;grid-row:auto}.formpanel{padding:16px}.racksection{padding:16px}.rackhead{align-items:flex-start;gap:12px}.rackgrid{grid-template-columns:1fr}.detailstats{padding:13px 15px}.detailhead{padding:17px 15px}.detailrows{padding:0 15px 16px}.detailrow{gap:8px}.qty{font-size:11px}.deduct{padding:6px 7px;font-size:10px}}@media(max-width:390px){.formgrid{grid-template-columns:1fr}.detailrow{flex-wrap:wrap}.qty{margin-left:auto}}
+</style><style>:root{--ink:#e8eef7;--muted:#95a3b7;--paper:#090c11;--line:#273241;--green:#3b82f6;--mint:#142c4c;--amber:#45381c;--red:#482528;--shadow:0 12px 32px #0005}body{background:#090c11;color:#e8eef7}.sidebar{background:#10151d;border-color:#202b38}.brandmark{background:#2563eb}.brand span{color:#60a5fa}.navitem{background:#142747;color:#8db9ff}.sidebarfoot{border-color:#273241;color:#8998ad}.topline{color:#97a6ba}.topline b{color:#e8eef7}.intro p,.paneltitle p,.rackhead p{color:#9aa8ba}.eyebrow{color:#60a5fa}.secondary{background:#141b25;color:#93bcff;border-color:#2a394b}.secondary:hover{background:#1b2a3b}.panel{background:#121821;border-color:#263343;box-shadow:0 14px 36px #0003}.field label{color:#a9b6c8}.field input,.field select{background:#0d131b;border-color:#2b3848;color:#e8eef7}.field input::placeholder{color:#6f7f94}.field input:focus,.field select:focus{border-color:#4f91ff;box-shadow:0 0 0 3px #3b82f626}.primary{background:#2563eb;color:#fff}.primary:hover{background:#1d4ed8}.racksection{background:#0e1622;border:1px solid #263b56;box-shadow:0 16px 40px #0005}.rackhead h2{color:#eaf2ff}.rackhead p{color:#9bb4d3}.rackcard{background:#151f2c;border-color:#2b3e55;color:#e9f1fc}.rackcard:hover,.rackcard:focus-visible{border-color:#4f91ff;outline:3px solid #3b82f633}.rackicon{background:#142b4b;color:#76aaff}.shelfline{background:linear-gradient(90deg,#294665 0 15%,#172536 15% 21%,#294665 21% 48%,#172536 48% 54%,#294665 54% 78%,#172536 78% 84%,#294665 84%);border-color:#3d638c}.rackmeta{color:#9aa8ba}.rackmeta b{color:#eaf2ff}.empty{color:#9fb1c8}.detailbox{background:#121821;border:1px solid #2a394b}.detailhead{border-color:#273241}.detailhead p{color:#9aa8ba}.close{background:#17202c;border-color:#304052;color:#b7c3d2}.detailstat{background:#1a2430}.detailstat small{color:#9aa8ba}.detailrow{border-color:#273241}.particon{background:#142b4b;color:#79adff}.partname small{color:#9aa8ba}.badge{background:#17324e;color:#91c4ff}.badge.low{background:#3f351d;color:#f1cc78}.badge.out{background:#462629;color:#ff9b9b}.emptylist{border-color:#35465a;color:#a4b1c3}.toast{background:#1d4ed8}.stepper{background:#151f2c;border:1px solid #334358;color:#bad3f5;border-radius:8px;padding:6px 9px;font-weight:800;white-space:nowrap}.stepper:hover{border-color:#60a5fa;color:#93c5fd}.stepper.plus{background:#142b4b;border-color:#28558d;color:#9dc6ff}.stepper.delete{background:#392326;border-color:#6a383d;color:#ffaaaa}@media(max-width:700px){.formpanel{background:#121821}.racksection{background:#0e1622}}</style><style>
+.photo-panel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;padding:18px 20px;margin-bottom:22px}
+.photo-info{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.photo-icon{width:40px;height:40px;flex:none;border-radius:12px;background:#142b4b;color:#78adff;display:grid;place-items:center;font-size:20px}
+.photo-copy{min-width:0}
+.photo-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.photo-title h2{font-size:15px;margin:0}
+.photo-copy p{font-size:11px;color:#9aa8ba;margin:5px 0 0;line-height:1.6}
+.photo-badge{font-size:9px;letter-spacing:.2px;font-weight:800;color:#a9c9ff;background:#172d49;border:1px solid #2b4669;padding:4px 8px;border-radius:20px}
+.photo-actions{display:flex;align-items:center;gap:8px}
+.photo-input{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.photo-upload{height:40px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;border:1px solid #334358;border-radius:10px;background:#151f2c;color:#c9dcf5;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;transition:.15s}
+.photo-upload:hover{border-color:#4f91ff;background:#19283a}
+#photoInput:focus-visible+.photo-upload{outline:3px solid #3b82f655;outline-offset:2px}
+.photo-analyze{height:40px;white-space:nowrap;font-size:11px}
+.photo-analyze:disabled{opacity:.5;cursor:not-allowed}
+.photo-preview{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #2b3e55;border-radius:12px;background:#0d131b;min-width:0}
+.photo-preview[hidden]{display:none}
+.photo-preview img{width:112px;height:78px;object-fit:cover;border-radius:8px;background:#151f2c;flex:none}
+.photo-file{min-width:0;flex:1}
+.photo-file b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#e8eef7}
+.photo-file small{display:block;margin-top:5px;font-size:10px;color:#95a3b7}
+.photo-remove{border:1px solid #405066;background:#141b25;color:#b5c3d4;border-radius:8px;padding:7px 10px;font-size:10px;font-weight:800;white-space:nowrap}
+.photo-remove:hover{border-color:#f09090;color:#ffaaaa}
+.photo-status{grid-column:1/-1;display:flex;align-items:flex-start;gap:8px;border-radius:10px;background:#101a27;border:1px solid #23354b;padding:10px 12px;color:#b0bfd2;font-size:10px;line-height:1.6}
+.photo-dot{width:7px;height:7px;flex:none;border-radius:50%;margin-top:4px;background:#f0bd62;box-shadow:0 0 0 3px #f0bd621c}
+.photo-privacy{grid-column:1/-1;margin:-6px 0 0;color:#8797ac;font-size:10px;line-height:1.6}
+.photo-status.is-working .photo-dot{background:#60a5fa;box-shadow:0 0 0 3px #60a5fa24;animation:photoPulse 1.1s infinite alternate}
+.photo-status.is-error{border-color:#6a383d;background:#24171c;color:#ffc2c2}
+.photo-status.is-success .photo-dot{background:#5dd39e;box-shadow:0 0 0 3px #5dd39e24}
+@keyframes photoPulse{to{opacity:.35}}
+.photo-results{grid-column:1/-1;border:1px solid #2b3e55;background:#0d131b;border-radius:12px;padding:14px}
+.photo-results[hidden]{display:none}
+.photo-results-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.photo-results-head strong{font-size:12px;color:#e8eef7}
+.photo-results-head span{font-size:10px;color:#95a3b7;text-align:right}
+.photo-result-controls{display:flex;align-items:end;gap:10px;margin-bottom:12px}
+.photo-field{min-width:0;flex:1}
+.photo-field label{display:block;font-size:10px;font-weight:800;color:#a9b6c8;margin-bottom:5px}
+.photo-field input,.photo-field select{height:36px;width:100%;border:1px solid #334358;border-radius:8px;padding:0 9px;background:#151f2c;color:#e8eef7;outline:none;font-size:11px}
+.photo-field input:focus,.photo-field select:focus{border-color:#4f91ff;box-shadow:0 0 0 3px #3b82f626}
+.photo-result-list{display:grid;gap:9px}
+.photo-result-card{display:grid;grid-template-columns:24px 1fr;gap:9px 10px;padding:11px;border:1px solid #27384c;border-radius:10px;background:#121a25}
+.photo-result-check{display:flex;justify-content:center;padding-top:20px}
+.photo-result-check input{accent-color:#3b82f6;width:15px;height:15px}
+.photo-result-fields{display:grid;grid-template-columns:1.4fr 1fr .6fr 1fr;gap:8px}
+.photo-result-meta{grid-column:2;display:flex;gap:8px;align-items:flex-start;color:#92a3b9;font-size:9px;line-height:1.5}
+.photo-confidence{color:#9dc6ff;font-weight:800;white-space:nowrap}
+.photo-results-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.photo-results-actions button{min-height:38px}
+.photo-results-empty{padding:15px;border:1px dashed #35465a;border-radius:9px;color:#a4b1c3;font-size:11px;text-align:center}
+@media(max-width:700px){.photo-panel{grid-template-columns:1fr;padding:16px;gap:12px}.photo-actions{display:grid;grid-template-columns:1fr 1fr}.photo-upload,.photo-analyze{width:100%;padding:0 8px;font-size:10px}.photo-preview{gap:9px;flex-wrap:wrap}.photo-preview img{width:88px;height:68px}.photo-file{flex:1 1 calc(100% - 105px)}.photo-remove{margin-left:auto}}
+@media(max-width:700px){.photo-results{padding:11px}.photo-results-head{display:block}.photo-results-head span{display:block;text-align:left;margin-top:4px}.photo-result-fields{grid-template-columns:1fr 1fr}.photo-result-meta{flex-wrap:wrap}.photo-results-actions button{width:100%}}
+@media(max-width:390px){.photo-actions{grid-template-columns:1fr}.photo-preview img{width:100%;height:150px}.photo-file{flex-basis:100%}.photo-remove{margin-left:0}.photo-result-fields{grid-template-columns:1fr}.photo-result-check{padding-top:0}.photo-result-card{grid-template-columns:20px 1fr}.photo-result-meta{grid-column:2}}
+</style></head><body>
+<div class="app"><aside class="sidebar"><div class="brand"><div class="brandmark">⌁</div>devre<span>defteri</span></div><div class="navlabel">ATÖLYE</div><div class="navitem"><span>▥</span>Raflar</div><div class="sidebarfoot">Komponentlerini raflarına yerleştir, stoklarını buradan takip et.</div></aside>
+<main class="main"><div class="topline"><span><b>Atölyem</b> &nbsp;/&nbsp; Raflar</span><span>Envanterim</span></div><header class="intro"><div><div class="eyebrow">KOMPONENT ENVANTERİ</div><h1>Raflarım</h1><p>Raflarını oluştur, komponentlerini ekle ve adetlerini takip et.</p></div><button class="secondary" onclick="createRack()">＋ Yeni Raf Oluştur</button></header>
+<section class="panel photo-panel" aria-labelledby="photoTitle">
+  <div class="photo-info">
+    <span class="photo-icon" aria-hidden="true">✦</span>
+    <div class="photo-copy">
+      <div class="photo-title"><h2 id="photoTitle">Fotoğraftan komponent tanı</h2><span class="photo-badge">Gemini AI</span></div>
+      <p>Dağınık masanın fotoğrafını seç. Gemini parçaları tahmin eder; sonuçları kontrol edip envantere ekleyebilirsin.</p>
+    </div>
+  </div>
+  <div class="photo-actions">
+    <input class="photo-input" id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Masa fotoğrafı seç">
+    <label class="photo-upload" for="photoInput"><span aria-hidden="true">＋</span> Fotoğraf çek / yükle</label>
+    <button class="primary photo-analyze" id="photoAnalyze" type="button" disabled title="Önce masa fotoğrafı seç">✦ Gemini ile tanı</button>
+  </div>
+  <div class="photo-preview" id="photoPreview" hidden>
+    <img id="photoImage" alt="Seçilen masa fotoğrafının önizlemesi">
+    <div class="photo-file"><b id="photoFileName"></b><small id="photoFileSize"></small></div>
+    <button class="photo-remove" id="clearPhoto" type="button">Fotoğrafı kaldır</button>
+  </div>
+  <div class="photo-status" id="photoStatus" role="status" aria-live="polite"><span class="photo-dot" aria-hidden="true"></span><span id="photoStatusText">Fotoğraf seç; tanımayı başlatınca küçültülmüş görsel Gemini'ye gönderilir.</span></div>
+  <p class="photo-privacy">Görsel yalnızca “Gemini ile tanı” düğmesine basınca Google Gemini'ye gönderilir. Bulunan parça ve adetler tahmindir; eklemeden önce kontrol et.</p>
+  <div class="photo-results" id="photoResults" hidden>
+    <div class="photo-results-head"><strong>Bulunan komponentler</strong><span>İsimleri, adetleri ve konumları kontrol et.</span></div>
+    <div class="photo-result-controls"><div class="photo-field"><label for="photoRack">Eklenecek raf</label><select id="photoRack"><option value="">Önce raf oluştur</option></select></div></div>
+    <div class="photo-result-list" id="photoResultList"></div>
+    <div class="photo-results-actions"><button class="primary" id="addDetected" type="button">Seçilenleri envantere ekle</button></div>
+  </div>
+</section>
+<section class="panel formpanel"><div class="paneltitle"><h2>Komponent ekle</h2><p>Komponentin adını, kategorisini, rafını ve stok konumunu yaz.</p></div><form class="formgrid" id="partForm"><div class="field"><label for="partName">Komponent adı</label><input id="partName" required maxlength="90" placeholder="Örn. Direnç 220Ω"></div><div class="field"><label for="partCategory">Kategori</label><input id="partCategory" required maxlength="50" placeholder="Örn. Dirençler"></div><div class="field"><label for="partQty">Adet</label><input id="partQty" type="number" min="0" step="1" required placeholder="0"></div><div class="field"><label for="partRack">Raf</label><select id="partRack" required><option value="">Önce raf oluştur</option></select></div><div class="field"><label for="partLocation">Göz / konum</label><input id="partLocation" required maxlength="50" placeholder="Örn. B-03"></div><button class="primary" type="submit">＋ Ekle</button></form></section>
+<section class="racksection"><div class="rackhead"><div><h2>Raf alanı</h2><p>Rafa tıkla; içerik ve adetleri gör.</p></div><span id="rackCount" style="font-size:10px;color:#d9e7dd">0 raf</span></div><div class="rackgrid" id="rackGrid"></div></section></main></div>
+<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle" onclick="if(event.target===this)closeDetail()"><div class="detailbox"><div class="detailhead"><div><h2 id="detailTitle">Raf içeriği</h2><p id="detailSubtitle"></p></div><button class="close" onclick="closeDetail()" aria-label="Kapat">×</button></div><div class="detailstats"><div class="detailstat"><small>Farklı komponent</small><b id="detailKinds">0</b></div><div class="detailstat"><small>Toplam adet</small><b id="detailTotal">0</b></div></div><div class="detailrows" id="detailRows"></div></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const STORAGE_KEY='devredefteri_inventory_v2';let racks=[];let toastTimer;
+try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(Array.isArray(saved))racks=saved}catch{racks=[]}
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(racks))}
+function notify(message){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2300)}
+function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function render(){const grid=document.getElementById('rackGrid');document.getElementById('rackCount').textContent=racks.length+' raf';const select=document.getElementById('partRack');const previous=select.value;select.innerHTML=racks.length?'':'<option value="">Önce raf oluştur</option>';racks.forEach(r=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;select.append(o)});if(racks.some(r=>r.id===previous))select.value=previous;if(!racks.length){grid.innerHTML='<div class="empty">Henüz raf yok.<br>İlk rafını oluştur, sonra komponentlerini eklemeye başla.<br><button class="primary" onclick="createRack()">＋ İlk Rafı Oluştur</button></div>';select.disabled=true;return}select.disabled=false;grid.innerHTML=racks.map(r=>{const total=r.items.reduce((a,x)=>a+x.qty,0),kinds=r.items.length;return `<button class="rackcard" onclick="openRack('${r.id}')"><span class="racktop"><span class="racklabel">${escapeHtml(r.name)}</span><span class="rackicon">▥</span></span><span class="shelves">${Array.from({length:r.shelves||4},()=>'<i class="shelfline"></i>').join('')}</span><span class="rackmeta"><span><b>${kinds}</b> komponent</span><span><b>${total.toLocaleString('tr-TR')}</b> adet</span></span></button>`}).join('')}
+function createRack(){const name=prompt('Rafın adı ne olsun? Örn. A1 veya Pasifler');if(!name||!name.trim())return;const id='rack-'+Date.now();racks.push({id,name:name.trim(),shelves:4,items:[]});save();render();notify('Raf oluşturuldu')}
+function openRack(id){const r=racks.find(x=>x.id===id);if(!r)return;document.getElementById('detailTitle').textContent=r.name;document.getElementById('detailSubtitle').textContent='Raf içeriği ve stok adetleri';document.getElementById('detailKinds').textContent=r.items.length;document.getElementById('detailTotal').textContent=r.items.reduce((a,x)=>a+x.qty,0).toLocaleString('tr-TR');const list=document.getElementById('detailRows');if(!r.items.length){list.innerHTML='<div class="emptylist">Bu rafta henüz komponent yok.</div>'}else{list.innerHTML=r.items.map(x=>`<div class="detailrow"><span class="particon">⌁</span><span class="partname"><b>${escapeHtml(x.name)}</b><small>${escapeHtml(x.category)} · ${escapeHtml(x.location)}</small></span><span class="qty">${x.qty.toLocaleString('tr-TR')} adet</span><span class="badge ${x.qty===0?'out':x.qty<10?'low':''}">${x.qty===0?'Tükendi':x.qty<10?'Az stok':'Stokta'}</span><button class="stepper plus" onclick="changeQuantity('${r.id}','${x.id}',1)" aria-label="Bir adet artır">+1</button><button class="stepper ${x.qty===0?'delete':''}" onclick="changeQuantity('${r.id}','${x.id}',-1)" aria-label="${x.qty===0?'Komponenti sil':'Bir adet eksilt'}">${x.qty===0?'Sil':'−1'}</button><button class="stepper delete" onclick="deleteComponent('${r.id}','${x.id}')" aria-label="Komponenti doğrudan sil">Sil</button></div>`).join('')}document.getElementById('detail').classList.add('open');document.querySelector('.close').focus()}
+function closeDetail(){document.getElementById('detail').classList.remove('open')}
+function deleteComponent(rackId,itemId){const rack=racks.find(r=>r.id===rackId);if(!rack)return;const index=rack.items.findIndex(item=>item.id===itemId);if(index<0)return;rack.items.splice(index,1);save();render();notify('Komponent silindi');openRack(rackId)}
+function changeQuantity(rackId,itemId,delta){const r=racks.find(x=>x.id===rackId);if(!r)return;const i=r.items.findIndex(x=>x.id===itemId);if(i<0)return;const item=r.items[i];if(delta<0&&item.qty===0){r.items.splice(i,1);notify('Komponent silindi')}else{item.qty=Math.max(0,item.qty+delta);notify(delta>0?'Adet 1 artırıldı':item.qty===0?'Adet sıfırlandı. İstersen Sil düğmesiyle kaldırabilirsin.':'Adet 1 azaltıldı')}save();render();openRack(rackId)}
+document.getElementById('partForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('partName').value.trim(),category=document.getElementById('partCategory').value.trim(),qty=Number(document.getElementById('partQty').value),rackId=document.getElementById('partRack').value,location=document.getElementById('partLocation').value.trim();if(!name||!category||!rackId||!location||!Number.isInteger(qty)||qty<0){notify('Tüm alanları doğru şekilde doldur.');return}const rack=racks.find(x=>x.id===rackId);rack.items.push({id:'item-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,category,qty,location});save();render();document.getElementById('partForm').reset();document.getElementById('partRack').value=rackId;notify('Komponent rafa eklendi')});
+const photoInput=document.getElementById('photoInput');
+const photoAnalyze=document.getElementById('photoAnalyze');
+const photoResults=document.getElementById('photoResults');
+const photoResultList=document.getElementById('photoResultList');
+let photoObjectUrl='';
+let analysisBusy=false;
+let currentAnalysisController=null;
+
+function setPhotoStatus(message,state=''){
+  const status=document.getElementById('photoStatus');
+  status.classList.remove('is-working','is-error','is-success');
+  if(state)status.classList.add('is-'+state);
+  document.getElementById('photoStatusText').textContent=message;
+}
+
+function clearPhoto(){
+  if(currentAnalysisController){currentAnalysisController.abort();currentAnalysisController=null}
+  if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=''}
+  photoInput.value='';
+  document.getElementById('photoImage').removeAttribute('src');
+  document.getElementById('photoPreview').hidden=true;
+  document.getElementById('photoFileName').textContent='';
+  document.getElementById('photoFileSize').textContent='';
+  photoResults.hidden=true;
+  photoResultList.replaceChildren();
+  photoAnalyze.disabled=true;
+  setPhotoStatus('Fotoğraf seç; tanımayı başlatınca küçültülmüş görsel Gemini\'ye gönderilir.');
+}
+
+function updatePhotoRackOptions(){
+  const select=document.getElementById('photoRack');
+  if(!select)return;
+  const previous=select.value;
+  select.innerHTML='<option value="">Raf seç</option>';
+  racks.forEach(r=>{const option=document.createElement('option');option.value=r.id;option.textContent=r.name;select.append(option)});
+  if(racks.some(r=>r.id===previous))select.value=previous;
+  select.disabled=!racks.length;
+}
+
+function formatConfidence(value){
+  const confidence=Number(value);
+  if(!Number.isFinite(confidence))return 'Güven belirtilmedi';
+  return 'Tahmini güven '+Math.round(Math.max(0,Math.min(1,confidence))*100)+'%';
+}
+
+function renderDetectedItems(items){
+  photoResultList.replaceChildren();
+  photoResults.hidden=false;
+  if(!items.length){
+    photoResultList.innerHTML='<div class="photo-results-empty">Fotoğrafta net seçilebilen komponent bulunamadı. Daha yakından ve iyi ışıkta çekilmiş bir fotoğraf deneyebilirsin.</div>';
+    document.getElementById('addDetected').disabled=true;
+    return;
+  }
+  photoResultList.innerHTML=items.map((item,index)=>{
+    const name=escapeHtml(item.name||'Komponent');
+    const category=escapeHtml(item.category||'Diğer');
+    const notes=escapeHtml(item.notes||'');
+    const qty=Math.max(0,Math.min(9999,Math.trunc(Number(item.quantity)||0)));
+    return `<div class="photo-result-card" data-index="${index}">
+      <label class="photo-result-check"><input class="detected-check" type="checkbox" checked aria-label="${name} envantere eklensin"></label>
+      <div class="photo-result-fields">
+        <div class="photo-field"><label>Komponent adı</label><input class="detected-name" maxlength="90" value="${name}" aria-label="${name} komponent adı"></div>
+        <div class="photo-field"><label>Kategori</label><input class="detected-category" maxlength="50" value="${category}" aria-label="${name} kategorisi"></div>
+        <div class="photo-field"><label>Tahmini adet</label><input class="detected-qty" type="number" min="0" max="9999" step="1" value="${qty}" aria-label="${name} tahmini adedi"></div>
+        <div class="photo-field"><label>Raf konumu</label><input class="detected-location" maxlength="50" placeholder="Örn. B-03" aria-label="${name} raf konumu"></div>
+      </div>
+      <div class="photo-result-meta"><span class="photo-confidence">${escapeHtml(formatConfidence(item.confidence))}</span>${notes?`<span>${notes}</span>`:''}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('addDetected').disabled=!racks.length;
+  updatePhotoRackOptions();
+}
+
+function canvasBlob(canvas,quality){
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Fotoğraf küçültülemedi.')),'image/jpeg',quality));
+}
+
+async function prepareGeminiImage(file){
+  const bitmap=await createImageBitmap(file);
+  const longest=Math.max(bitmap.width,bitmap.height);
+  const scale=Math.min(1,1600/longest);
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const context=canvas.getContext('2d',{alpha:false});
+  context.fillStyle='#ffffff';context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  bitmap.close();
+  let quality=.84;
+  let blob=await canvasBlob(canvas,quality);
+  while(blob.size>3.4*1024*1024&&quality>.52){quality-=.08;blob=await canvasBlob(canvas,quality)}
+  if(blob.size>3.5*1024*1024)throw new Error('Fotoğraf hâlâ büyük. Daha küçük bir görsel seç.');
+  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Fotoğraf okunamadı.'));reader.readAsDataURL(blob)});
+  return {mimeType:'image/jpeg',imageBase64:dataUrl.slice(dataUrl.indexOf(',')+1)};
+}
+
+async function recognizePhoto(){
+  const file=photoInput.files&&photoInput.files[0];
+  if(!file||analysisBusy)return;
+  if(location.protocol==='file:'){
+    setPhotoStatus('Gemini tanıma için bu site Netlify üzerinde açılmalı. Netlify Function ve GEMINI_API_KEY ayarı gerekir.','error');
+    return;
+  }
+  analysisBusy=true;photoAnalyze.disabled=true;photoResults.hidden=true;
+  setPhotoStatus('Fotoğraf küçültülüyor ve Gemini ile inceleniyor…','working');
+  const controller=new AbortController();
+  currentAnalysisController=controller;photoInput.disabled=true;document.getElementById('clearPhoto').disabled=true;
+  const timeout=setTimeout(()=>controller.abort(),55000);
+  try{
+    const image=await prepareGeminiImage(file);
+    const response=await fetch('/.netlify/functions/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(image),signal:controller.signal});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'Gemini tanıma servisine ulaşılamadı.');
+    const items=Array.isArray(data.items)?data.items.slice(0,25):[];
+    renderDetectedItems(items);
+    setPhotoStatus(items.length?'Tahminler hazır. İsimleri ve adetleri kontrol edip raf konumlarını gir.':'Gemini bu fotoğrafta net komponent bulamadı.','success');
+  }catch(error){
+    if(controller.signal.aborted)return;
+    const message=error.name==='AbortError'?'Tanıma zaman aşımına uğradı; daha küçük veya net bir fotoğraf dene.':error.message||'Tanıma sırasında hata oluştu.';
+    setPhotoStatus(message,'error');
+  }finally{
+    clearTimeout(timeout);if(currentAnalysisController===controller)currentAnalysisController=null;analysisBusy=false;photoInput.disabled=false;document.getElementById('clearPhoto').disabled=false;photoAnalyze.disabled=!photoInput.files?.length;
+  }
+}
+
+function addDetectedItems(){
+  const rackId=document.getElementById('photoRack').value;
+  const rack=racks.find(item=>item.id===rackId);
+  if(!rack){notify('Önce eklenecek rafı seç.');return}
+  const rows=Array.from(photoResultList.querySelectorAll('.photo-result-card')).filter(row=>row.querySelector('.detected-check').checked);
+  if(!rows.length){notify('En az bir komponent seç.');return}
+  const pending=[];
+  for(const row of rows){
+    const name=row.querySelector('.detected-name').value.trim();
+    const category=row.querySelector('.detected-category').value.trim();
+    const qty=Number(row.querySelector('.detected-qty').value);
+    const location=row.querySelector('.detected-location').value.trim();
+    if(!name||!category||!location||!Number.isInteger(qty)||qty<0||qty>9999){notify('Seçili komponentlerin adı, kategorisi, adedi ve konumunu kontrol et.');return}
+    pending.push({id:'item-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name,category,qty,location});
+  }
+  rack.items.push(...pending);save();render();updatePhotoRackOptions();photoResults.hidden=true;
+  setPhotoStatus(`${pending.length} komponent “${rack.name}” rafına eklendi. Envanter kayıtları bu tarayıcıda saklanır.`,'success');
+  notify(pending.length+' komponent rafa eklendi');
+}
+
+photoInput.addEventListener('change',()=>{
+  const file=photoInput.files&&photoInput.files[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){clearPhoto();notify('JPG, PNG veya WebP fotoğraf seç.');return}
+  if(file.size>15*1024*1024){clearPhoto();notify('Fotoğraf en fazla 15 MB olabilir.');return}
+  if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);
+  photoObjectUrl=URL.createObjectURL(file);
+  document.getElementById('photoImage').src=photoObjectUrl;
+  document.getElementById('photoFileName').textContent=file.name;
+  document.getElementById('photoFileSize').textContent=file.size<1024*1024?Math.max(1,Math.round(file.size/1024))+' KB':(file.size/1024/1024).toFixed(1)+' MB';
+  document.getElementById('photoPreview').hidden=false;photoAnalyze.disabled=false;photoResults.hidden=true;
+  setPhotoStatus('Fotoğraf hazır. “Gemini ile tanı”ya basınca küçültülmüş görsel Google Gemini\'ye gönderilir.');
+});
+
+document.getElementById('clearPhoto').addEventListener('click',clearPhoto);
+photoAnalyze.addEventListener('click',recognizePhoto);
+document.getElementById('addDetected').addEventListener('click',addDetectedItems);
+window.addEventListener('beforeunload',()=>{if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});updatePhotoRackOptions();render();
+</script></body></html>
+

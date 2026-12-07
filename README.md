@@ -1,19 +1,24 @@
-# DevreDefteri — Raf Envanteri
+# DevreDefteri — Gemini sürümü
 
-Türkçe, tek sayfalı elektronik komponent envanteri. Raf oluşturma, komponent adı ve kategori ekleme, adet artırma/azaltma, konum belirleme ve doğrudan silme özellikleri içerir.
+Fotoğraftan elektronik komponent tahmini için Netlify Function ve Gemini API bağlantısı içerir.
 
-## Kullanım
+## Çalıştırma ve yayınlama
 
-`index.html` dosyasını tarayıcıda açın. Önce bir raf oluşturun, ardından komponent ekleme formunu kullanın.
+Bu sürüm Gemini tanıması için Netlify üzerinde çalışmalıdır. `index.html` dosyasını doğrudan `file://` ile açınca yalnızca arayüz görünür; sunucu tarafı tanıma çalışmaz.
 
-Envanter kayıtları tarayıcının `localStorage` alanında saklanır. Bu nedenle aynı cihaz ve aynı tarayıcı profilinde siteyi yeniden açtığınızda kayıtlar korunur. Kayıtlar bu HTML dosyasına, GitHub'a veya başka cihazlara gönderilmez.
+1. Bu klasörün içeriğini GitHub'a gönderip Netlify projesini bu depoya bağla veya Netlify CLI ile yayımla. `netlify.toml` yayın klasörünü `public`, Function klasörünü `netlify/functions` olarak ayarlar.
+2. Google AI Studio'dan bir Gemini API anahtarı oluştur: https://aistudio.google.com/app/apikey
+3. Netlify proje ayarlarında ortam değişkeni olarak `GEMINI_API_KEY` ekle. Anahtarı HTML'e, GitHub'a veya bu ZIP'e koyma.
+4. Ortam değişkeni eklendikten sonra yeni bir deploy başlat.
+5. Siteyi Netlify bağlantısından aç, fotoğraf seç ve **Gemini ile tanı** düğmesine bas.
 
-## Yayın
+Gemini API kullanımına göre Google ücret uygulayabilir; güncel bilgiyi Google'ın fiyatlandırma sayfasından kontrol et: https://ai.google.dev/gemini-api/docs/pricing
 
-Statik HTML dosyası HTTPS destekleyen bir statik site barındırıcısında yayınlanabilir.
+## Fotoğraf ve envanter verileri
 
+Fotoğraf ancak **Gemini ile tanı** düğmesine basıldığında küçültülüp Gemini API'ye gönderilir. Bu site fotoğrafı sunucuda kaydetmez. Gemini'nin veri kullanımı Google AI Studio hesabı ve Gemini API şartlarına bağlıdır.
 
+Envanter kayıtları `localStorage` ile aynı cihazın aynı tarayıcı profilinde tutulur. Başka tarayıcıya veya cihaza aktarılmaz.
 
+Tanıma sonucu tahmindir. Envantere eklemeden önce komponent adını, kategorisini, adetini ve raf konumunu kontrol et.
 
-BUDA SİTENİN LİNKİ İSMİNİ SONUNDAKİ NETLİFY.APP ADINA BAKMAYIN DOĞRU SİTE
-https://devredefteri-envanteri.netlify.app/

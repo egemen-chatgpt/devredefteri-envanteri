@@ -33,8 +33,33 @@
 .photo-status{grid-column:1/-1;display:flex;align-items:flex-start;gap:8px;border-radius:10px;background:#101a27;border:1px solid #23354b;padding:10px 12px;color:#b0bfd2;font-size:10px;line-height:1.6}
 .photo-dot{width:7px;height:7px;flex:none;border-radius:50%;margin-top:4px;background:#f0bd62;box-shadow:0 0 0 3px #f0bd621c}
 .photo-privacy{grid-column:1/-1;margin:-6px 0 0;color:#8797ac;font-size:10px;line-height:1.6}
+.photo-status.is-working .photo-dot{background:#60a5fa;box-shadow:0 0 0 3px #60a5fa24;animation:photoPulse 1.1s infinite alternate}
+.photo-status.is-error{border-color:#6a383d;background:#24171c;color:#ffc2c2}
+.photo-status.is-success .photo-dot{background:#5dd39e;box-shadow:0 0 0 3px #5dd39e24}
+@keyframes photoPulse{to{opacity:.35}}
+.photo-results{grid-column:1/-1;border:1px solid #2b3e55;background:#0d131b;border-radius:12px;padding:14px}
+.photo-results[hidden]{display:none}
+.photo-results-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.photo-results-head strong{font-size:12px;color:#e8eef7}
+.photo-results-head span{font-size:10px;color:#95a3b7;text-align:right}
+.photo-result-controls{display:flex;align-items:end;gap:10px;margin-bottom:12px}
+.photo-field{min-width:0;flex:1}
+.photo-field label{display:block;font-size:10px;font-weight:800;color:#a9b6c8;margin-bottom:5px}
+.photo-field input,.photo-field select{height:36px;width:100%;border:1px solid #334358;border-radius:8px;padding:0 9px;background:#151f2c;color:#e8eef7;outline:none;font-size:11px}
+.photo-field input:focus,.photo-field select:focus{border-color:#4f91ff;box-shadow:0 0 0 3px #3b82f626}
+.photo-result-list{display:grid;gap:9px}
+.photo-result-card{display:grid;grid-template-columns:24px 1fr;gap:9px 10px;padding:11px;border:1px solid #27384c;border-radius:10px;background:#121a25}
+.photo-result-check{display:flex;justify-content:center;padding-top:20px}
+.photo-result-check input{accent-color:#3b82f6;width:15px;height:15px}
+.photo-result-fields{display:grid;grid-template-columns:1.4fr 1fr .6fr 1fr;gap:8px}
+.photo-result-meta{grid-column:2;display:flex;gap:8px;align-items:flex-start;color:#92a3b9;font-size:9px;line-height:1.5}
+.photo-confidence{color:#9dc6ff;font-weight:800;white-space:nowrap}
+.photo-results-actions{display:flex;justify-content:flex-end;margin-top:12px}
+.photo-results-actions button{min-height:38px}
+.photo-results-empty{padding:15px;border:1px dashed #35465a;border-radius:9px;color:#a4b1c3;font-size:11px;text-align:center}
 @media(max-width:700px){.photo-panel{grid-template-columns:1fr;padding:16px;gap:12px}.photo-actions{display:grid;grid-template-columns:1fr 1fr}.photo-upload,.photo-analyze{width:100%;padding:0 8px;font-size:10px}.photo-preview{gap:9px;flex-wrap:wrap}.photo-preview img{width:88px;height:68px}.photo-file{flex:1 1 calc(100% - 105px)}.photo-remove{margin-left:auto}}
-@media(max-width:390px){.photo-actions{grid-template-columns:1fr}.photo-preview img{width:100%;height:150px}.photo-file{flex-basis:100%}.photo-remove{margin-left:0}}
+@media(max-width:700px){.photo-results{padding:11px}.photo-results-head{display:block}.photo-results-head span{display:block;text-align:left;margin-top:4px}.photo-result-fields{grid-template-columns:1fr 1fr}.photo-result-meta{flex-wrap:wrap}.photo-results-actions button{width:100%}}
+@media(max-width:390px){.photo-actions{grid-template-columns:1fr}.photo-preview img{width:100%;height:150px}.photo-file{flex-basis:100%}.photo-remove{margin-left:0}.photo-result-fields{grid-template-columns:1fr}.photo-result-check{padding-top:0}.photo-result-card{grid-template-columns:20px 1fr}.photo-result-meta{grid-column:2}}
 </style></head><body>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="brandmark">⌁</div>devre<span>defteri</span></div><div class="navlabel">ATÖLYE</div><div class="navitem"><span>▥</span>Raflar</div><div class="sidebarfoot">Komponentlerini raflarına yerleştir, stoklarını buradan takip et.</div></aside>
 <main class="main"><div class="topline"><span><b>Atölyem</b> &nbsp;/&nbsp; Raflar</span><span>Envanterim</span></div><header class="intro"><div><div class="eyebrow">KOMPONENT ENVANTERİ</div><h1>Raflarım</h1><p>Raflarını oluştur, komponentlerini ekle ve adetlerini takip et.</p></div><button class="secondary" onclick="createRack()">＋ Yeni Raf Oluştur</button></header>
@@ -42,22 +67,28 @@
   <div class="photo-info">
     <span class="photo-icon" aria-hidden="true">✦</span>
     <div class="photo-copy">
-      <div class="photo-title"><h2 id="photoTitle">Fotoğraftan komponent tanı</h2><span class="photo-badge">Tanıma yakında</span></div>
-      <p>Dağınık masanın fotoğrafını çek veya seç; parçaları tanıyıp envantere ekleme akışı burada olacak.</p>
+      <div class="photo-title"><h2 id="photoTitle">Fotoğraftan komponent tanı</h2><span class="photo-badge">Gemini AI</span></div>
+      <p>Dağınık masanın fotoğrafını seç. Gemini parçaları tahmin eder; sonuçları kontrol edip envantere ekleyebilirsin.</p>
     </div>
   </div>
   <div class="photo-actions">
-    <input class="photo-input" id="photoInput" type="file" accept="image/*" capture="environment" aria-label="Masa fotoğrafı seç">
+    <input class="photo-input" id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" capture="environment" aria-label="Masa fotoğrafı seç">
     <label class="photo-upload" for="photoInput"><span aria-hidden="true">＋</span> Fotoğraf çek / yükle</label>
-    <button class="primary photo-analyze" id="photoAnalyze" type="button" disabled title="Görüntü tanıma servisi daha sonra bağlanacak">✦ Tanımayı başlat</button>
+    <button class="primary photo-analyze" id="photoAnalyze" type="button" disabled title="Önce masa fotoğrafı seç">✦ Gemini ile tanı</button>
   </div>
   <div class="photo-preview" id="photoPreview" hidden>
     <img id="photoImage" alt="Seçilen masa fotoğrafının önizlemesi">
     <div class="photo-file"><b id="photoFileName"></b><small id="photoFileSize"></small></div>
     <button class="photo-remove" id="clearPhoto" type="button">Fotoğrafı kaldır</button>
   </div>
-  <div class="photo-status" role="status" aria-live="polite"><span class="photo-dot" aria-hidden="true"></span><span id="photoStatusText">Görüntü tanıma henüz bağlanmadı. Seçilen fotoğraf yalnızca bu tarayıcıda önizlenir.</span></div>
-  <p class="photo-privacy">Tanıma servisi bağlandığında bulunan parçaları kontrol edip ad, kategori, adet, raf ve konum bilgilerini onaylayarak ekleyebilirsin.</p>
+  <div class="photo-status" id="photoStatus" role="status" aria-live="polite"><span class="photo-dot" aria-hidden="true"></span><span id="photoStatusText">Fotoğraf seç; tanımayı başlatınca küçültülmüş görsel Gemini'ye gönderilir.</span></div>
+  <p class="photo-privacy">Görsel yalnızca “Gemini ile tanı” düğmesine basınca Google Gemini'ye gönderilir. Bulunan parça ve adetler tahmindir; eklemeden önce kontrol et.</p>
+  <div class="photo-results" id="photoResults" hidden>
+    <div class="photo-results-head"><strong>Bulunan komponentler</strong><span>İsimleri, adetleri ve konumları kontrol et.</span></div>
+    <div class="photo-result-controls"><div class="photo-field"><label for="photoRack">Eklenecek raf</label><select id="photoRack"><option value="">Önce raf oluştur</option></select></div></div>
+    <div class="photo-result-list" id="photoResultList"></div>
+    <div class="photo-results-actions"><button class="primary" id="addDetected" type="button">Seçilenleri envantere ekle</button></div>
+  </div>
 </section>
 <section class="panel formpanel"><div class="paneltitle"><h2>Komponent ekle</h2><p>Komponentin adını, kategorisini, rafını ve stok konumunu yaz.</p></div><form class="formgrid" id="partForm"><div class="field"><label for="partName">Komponent adı</label><input id="partName" required maxlength="90" placeholder="Örn. Direnç 220Ω"></div><div class="field"><label for="partCategory">Kategori</label><input id="partCategory" required maxlength="50" placeholder="Örn. Dirençler"></div><div class="field"><label for="partQty">Adet</label><input id="partQty" type="number" min="0" step="1" required placeholder="0"></div><div class="field"><label for="partRack">Raf</label><select id="partRack" required><option value="">Önce raf oluştur</option></select></div><div class="field"><label for="partLocation">Göz / konum</label><input id="partLocation" required maxlength="50" placeholder="Örn. B-03"></div><button class="primary" type="submit">＋ Ekle</button></form></section>
 <section class="racksection"><div class="rackhead"><div><h2>Raf alanı</h2><p>Rafa tıkla; içerik ve adetleri gör.</p></div><span id="rackCount" style="font-size:10px;color:#d9e7dd">0 raf</span></div><div class="rackgrid" id="rackGrid"></div></section></main></div>
@@ -75,10 +106,168 @@ function closeDetail(){document.getElementById('detail').classList.remove('open'
 function deleteComponent(rackId,itemId){const rack=racks.find(r=>r.id===rackId);if(!rack)return;const index=rack.items.findIndex(item=>item.id===itemId);if(index<0)return;rack.items.splice(index,1);save();render();notify('Komponent silindi');openRack(rackId)}
 function changeQuantity(rackId,itemId,delta){const r=racks.find(x=>x.id===rackId);if(!r)return;const i=r.items.findIndex(x=>x.id===itemId);if(i<0)return;const item=r.items[i];if(delta<0&&item.qty===0){r.items.splice(i,1);notify('Komponent silindi')}else{item.qty=Math.max(0,item.qty+delta);notify(delta>0?'Adet 1 artırıldı':item.qty===0?'Adet sıfırlandı. İstersen Sil düğmesiyle kaldırabilirsin.':'Adet 1 azaltıldı')}save();render();openRack(rackId)}
 document.getElementById('partForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('partName').value.trim(),category=document.getElementById('partCategory').value.trim(),qty=Number(document.getElementById('partQty').value),rackId=document.getElementById('partRack').value,location=document.getElementById('partLocation').value.trim();if(!name||!category||!rackId||!location||!Number.isInteger(qty)||qty<0){notify('Tüm alanları doğru şekilde doldur.');return}const rack=racks.find(x=>x.id===rackId);rack.items.push({id:'item-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name,category,qty,location});save();render();document.getElementById('partForm').reset();document.getElementById('partRack').value=rackId;notify('Komponent rafa eklendi')});
-const photoInput=document.getElementById('photoInput');let photoObjectUrl='';
-function clearPhoto(){if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=''}photoInput.value='';document.getElementById('photoImage').removeAttribute('src');document.getElementById('photoPreview').hidden=true;document.getElementById('photoFileName').textContent='';document.getElementById('photoFileSize').textContent='';document.getElementById('photoStatusText').textContent='Görüntü tanıma henüz bağlanmadı. Seçilen fotoğraf yalnızca bu tarayıcıda önizlenir.'}
-photoInput.addEventListener('change',()=>{const file=photoInput.files&&photoInput.files[0];if(!file)return;if(!file.type.startsWith('image/')){photoInput.value='';notify('Lütfen bir fotoğraf dosyası seç.');return}if(file.size>15*1024*1024){photoInput.value='';notify('Fotoğraf en fazla 15 MB olabilir.');return}if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=URL.createObjectURL(file);document.getElementById('photoImage').src=photoObjectUrl;document.getElementById('photoFileName').textContent=file.name;document.getElementById('photoFileSize').textContent=file.size<1024*1024?Math.max(1,Math.round(file.size/1024))+' KB':(file.size/1024/1024).toFixed(1)+' MB';document.getElementById('photoPreview').hidden=false;document.getElementById('photoStatusText').textContent='Fotoğraf hazır. Otomatik tanıma henüz bağlı değil; görsel bu tarayıcıdan dışarı gönderilmiyor.'});
+const photoInput=document.getElementById('photoInput');
+const photoAnalyze=document.getElementById('photoAnalyze');
+const photoResults=document.getElementById('photoResults');
+const photoResultList=document.getElementById('photoResultList');
+let photoObjectUrl='';
+let analysisBusy=false;
+let currentAnalysisController=null;
+
+function setPhotoStatus(message,state=''){
+  const status=document.getElementById('photoStatus');
+  status.classList.remove('is-working','is-error','is-success');
+  if(state)status.classList.add('is-'+state);
+  document.getElementById('photoStatusText').textContent=message;
+}
+
+function clearPhoto(){
+  if(currentAnalysisController){currentAnalysisController.abort();currentAnalysisController=null}
+  if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=''}
+  photoInput.value='';
+  document.getElementById('photoImage').removeAttribute('src');
+  document.getElementById('photoPreview').hidden=true;
+  document.getElementById('photoFileName').textContent='';
+  document.getElementById('photoFileSize').textContent='';
+  photoResults.hidden=true;
+  photoResultList.replaceChildren();
+  photoAnalyze.disabled=true;
+  setPhotoStatus('Fotoğraf seç; tanımayı başlatınca küçültülmüş görsel Gemini\'ye gönderilir.');
+}
+
+function updatePhotoRackOptions(){
+  const select=document.getElementById('photoRack');
+  if(!select)return;
+  const previous=select.value;
+  select.innerHTML='<option value="">Raf seç</option>';
+  racks.forEach(r=>{const option=document.createElement('option');option.value=r.id;option.textContent=r.name;select.append(option)});
+  if(racks.some(r=>r.id===previous))select.value=previous;
+  select.disabled=!racks.length;
+}
+
+function formatConfidence(value){
+  const confidence=Number(value);
+  if(!Number.isFinite(confidence))return 'Güven belirtilmedi';
+  return 'Tahmini güven '+Math.round(Math.max(0,Math.min(1,confidence))*100)+'%';
+}
+
+function renderDetectedItems(items){
+  photoResultList.replaceChildren();
+  photoResults.hidden=false;
+  if(!items.length){
+    photoResultList.innerHTML='<div class="photo-results-empty">Fotoğrafta net seçilebilen komponent bulunamadı. Daha yakından ve iyi ışıkta çekilmiş bir fotoğraf deneyebilirsin.</div>';
+    document.getElementById('addDetected').disabled=true;
+    return;
+  }
+  photoResultList.innerHTML=items.map((item,index)=>{
+    const name=escapeHtml(item.name||'Komponent');
+    const category=escapeHtml(item.category||'Diğer');
+    const notes=escapeHtml(item.notes||'');
+    const qty=Math.max(0,Math.min(9999,Math.trunc(Number(item.quantity)||0)));
+    return `<div class="photo-result-card" data-index="${index}">
+      <label class="photo-result-check"><input class="detected-check" type="checkbox" checked aria-label="${name} envantere eklensin"></label>
+      <div class="photo-result-fields">
+        <div class="photo-field"><label>Komponent adı</label><input class="detected-name" maxlength="90" value="${name}" aria-label="${name} komponent adı"></div>
+        <div class="photo-field"><label>Kategori</label><input class="detected-category" maxlength="50" value="${category}" aria-label="${name} kategorisi"></div>
+        <div class="photo-field"><label>Tahmini adet</label><input class="detected-qty" type="number" min="0" max="9999" step="1" value="${qty}" aria-label="${name} tahmini adedi"></div>
+        <div class="photo-field"><label>Raf konumu</label><input class="detected-location" maxlength="50" placeholder="Örn. B-03" aria-label="${name} raf konumu"></div>
+      </div>
+      <div class="photo-result-meta"><span class="photo-confidence">${escapeHtml(formatConfidence(item.confidence))}</span>${notes?`<span>${notes}</span>`:''}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('addDetected').disabled=!racks.length;
+  updatePhotoRackOptions();
+}
+
+function canvasBlob(canvas,quality){
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('Fotoğraf küçültülemedi.')),'image/jpeg',quality));
+}
+
+async function prepareGeminiImage(file){
+  const bitmap=await createImageBitmap(file);
+  const longest=Math.max(bitmap.width,bitmap.height);
+  const scale=Math.min(1,1600/longest);
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+  canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+  const context=canvas.getContext('2d',{alpha:false});
+  context.fillStyle='#ffffff';context.fillRect(0,0,canvas.width,canvas.height);
+  context.drawImage(bitmap,0,0,canvas.width,canvas.height);
+  bitmap.close();
+  let quality=.84;
+  let blob=await canvasBlob(canvas,quality);
+  while(blob.size>3.4*1024*1024&&quality>.52){quality-=.08;blob=await canvasBlob(canvas,quality)}
+  if(blob.size>3.5*1024*1024)throw new Error('Fotoğraf hâlâ büyük. Daha küçük bir görsel seç.');
+  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Fotoğraf okunamadı.'));reader.readAsDataURL(blob)});
+  return {mimeType:'image/jpeg',imageBase64:dataUrl.slice(dataUrl.indexOf(',')+1)};
+}
+
+async function recognizePhoto(){
+  const file=photoInput.files&&photoInput.files[0];
+  if(!file||analysisBusy)return;
+  if(location.protocol==='file:'){
+    setPhotoStatus('Gemini tanıma için bu site Netlify üzerinde açılmalı. Netlify Function ve GEMINI_API_KEY ayarı gerekir.','error');
+    return;
+  }
+  analysisBusy=true;photoAnalyze.disabled=true;photoResults.hidden=true;
+  setPhotoStatus('Fotoğraf küçültülüyor ve Gemini ile inceleniyor…','working');
+  const controller=new AbortController();
+  currentAnalysisController=controller;photoInput.disabled=true;document.getElementById('clearPhoto').disabled=true;
+  const timeout=setTimeout(()=>controller.abort(),55000);
+  try{
+    const image=await prepareGeminiImage(file);
+    const response=await fetch('/.netlify/functions/identify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(image),signal:controller.signal});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||'Gemini tanıma servisine ulaşılamadı.');
+    const items=Array.isArray(data.items)?data.items.slice(0,25):[];
+    renderDetectedItems(items);
+    setPhotoStatus(items.length?'Tahminler hazır. İsimleri ve adetleri kontrol edip raf konumlarını gir.':'Gemini bu fotoğrafta net komponent bulamadı.','success');
+  }catch(error){
+    if(controller.signal.aborted)return;
+    const message=error.name==='AbortError'?'Tanıma zaman aşımına uğradı; daha küçük veya net bir fotoğraf dene.':error.message||'Tanıma sırasında hata oluştu.';
+    setPhotoStatus(message,'error');
+  }finally{
+    clearTimeout(timeout);if(currentAnalysisController===controller)currentAnalysisController=null;analysisBusy=false;photoInput.disabled=false;document.getElementById('clearPhoto').disabled=false;photoAnalyze.disabled=!photoInput.files?.length;
+  }
+}
+
+function addDetectedItems(){
+  const rackId=document.getElementById('photoRack').value;
+  const rack=racks.find(item=>item.id===rackId);
+  if(!rack){notify('Önce eklenecek rafı seç.');return}
+  const rows=Array.from(photoResultList.querySelectorAll('.photo-result-card')).filter(row=>row.querySelector('.detected-check').checked);
+  if(!rows.length){notify('En az bir komponent seç.');return}
+  const pending=[];
+  for(const row of rows){
+    const name=row.querySelector('.detected-name').value.trim();
+    const category=row.querySelector('.detected-category').value.trim();
+    const qty=Number(row.querySelector('.detected-qty').value);
+    const location=row.querySelector('.detected-location').value.trim();
+    if(!name||!category||!location||!Number.isInteger(qty)||qty<0||qty>9999){notify('Seçili komponentlerin adı, kategorisi, adedi ve konumunu kontrol et.');return}
+    pending.push({id:'item-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),name,category,qty,location});
+  }
+  rack.items.push(...pending);save();render();updatePhotoRackOptions();photoResults.hidden=true;
+  setPhotoStatus(`${pending.length} komponent “${rack.name}” rafına eklendi. Envanter kayıtları bu tarayıcıda saklanır.`,'success');
+  notify(pending.length+' komponent rafa eklendi');
+}
+
+photoInput.addEventListener('change',()=>{
+  const file=photoInput.files&&photoInput.files[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){clearPhoto();notify('JPG, PNG veya WebP fotoğraf seç.');return}
+  if(file.size>15*1024*1024){clearPhoto();notify('Fotoğraf en fazla 15 MB olabilir.');return}
+  if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);
+  photoObjectUrl=URL.createObjectURL(file);
+  document.getElementById('photoImage').src=photoObjectUrl;
+  document.getElementById('photoFileName').textContent=file.name;
+  document.getElementById('photoFileSize').textContent=file.size<1024*1024?Math.max(1,Math.round(file.size/1024))+' KB':(file.size/1024/1024).toFixed(1)+' MB';
+  document.getElementById('photoPreview').hidden=false;photoAnalyze.disabled=false;photoResults.hidden=true;
+  setPhotoStatus('Fotoğraf hazır. “Gemini ile tanı”ya basınca küçültülmüş görsel Google Gemini\'ye gönderilir.');
+});
+
 document.getElementById('clearPhoto').addEventListener('click',clearPhoto);
+photoAnalyze.addEventListener('click',recognizePhoto);
+document.getElementById('addDetected').addEventListener('click',addDetectedItems);
 window.addEventListener('beforeunload',()=>{if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});render();
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetail()});updatePhotoRackOptions();render();
 </script></body></html>
+
