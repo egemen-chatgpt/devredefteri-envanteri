@@ -109,18 +109,21 @@ export default async function identify(request) {
               { inline_data: { mime_type: mimeType, data: imageBase64 } },
             ],
           }],
-          generationConfig: {
-            responseMimeType: "application/json",
-            temperature: 0.2,
-            maxOutputTokens: 3000,
-          },
         }),
         signal: AbortSignal.timeout(48_000),
       },
     );
 
     if (!response.ok) {
-      console.warn("Gemini generateContent returned HTTP", response.status);
+      const providerError = await response.json().catch(() => ({}));
+      const detail = typeof providerError?.error?.message === "string"
+        ? providerError.error.message.slice(0, 300)
+        : "No provider detail returned";
+      console.warn("Gemini generateContent failed", {
+        httpStatus: response.status,
+        providerStatus: providerError?.error?.status || "unknown",
+        detail,
+      });
       return json({
         error: geminiErrorMessage(response.status),
         code: `GEMINI_${response.status}`,
@@ -135,7 +138,8 @@ export default async function identify(request) {
 
     let parsed;
     try {
-      parsed = JSON.parse(text);
+      const normalizedText = text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+      parsed = JSON.parse(normalizedText);
     } catch {
       return json({ error: "Gemini yanıtı okunamadı. Yeniden dene." }, 502);
     }
