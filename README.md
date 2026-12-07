@@ -11,3 +11,9 @@ Envanter kayıtları tarayıcının `localStorage` alanında saklanır. Bu neden
 ## Yayın
 
 Statik HTML dosyası HTTPS destekleyen bir statik site barındırıcısında yayınlanabilir.
+
+
+
+
+BUDA SİTENİN LİNKİ İSMİNİ DEĞİŞİK OLDUĞUNA BAKMAYIN DOĞRU SİTE
+https://iridescent-kulfi-ae75f5.netlify.app/ 
