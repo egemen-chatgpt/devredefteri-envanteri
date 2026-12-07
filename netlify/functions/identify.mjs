@@ -18,7 +18,10 @@ function cleanText(value, maxLength, fallback) {
     : fallback;
 }
 
-function geminiErrorMessage(status) {
+function geminiErrorMessage(status, detail = "") {
+  if (status === 400 && /api key not valid/i.test(detail)) {
+    return "Gemini API anahtarı geçersiz. Google AI Studio'dan anahtarı yeniden kopyalayıp Netlify'daki GEMINI_API_KEY değerini güncelle.";
+  }
   if (status === 400) return "Gemini isteği reddetti (400). Fotoğraf biçimini ve model isteğini kontrol et.";
   if (status === 401) return "Gemini API anahtarı geçersiz. Netlify'daki GEMINI_API_KEY değerini kontrol et.";
   if (status === 403) return "Bu Gemini anahtarının API erişimi yok. Google AI Studio'daki anahtarı ve proje erişimini kontrol et.";
@@ -125,7 +128,7 @@ export default async function identify(request) {
         detail,
       });
       return json({
-        error: geminiErrorMessage(response.status),
+        error: geminiErrorMessage(response.status, detail),
         code: `GEMINI_${response.status}`,
       }, response.status === 429 ? 429 : 502);
     }
