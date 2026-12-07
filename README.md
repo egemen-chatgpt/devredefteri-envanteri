@@ -15,5 +15,5 @@ Statik HTML dosyası HTTPS destekleyen bir statik site barındırıcısında yay
 
 
 
-BUDA SİTENİN LİNKİ İSMİNİ DEĞİŞİK OLDUĞUNA BAKMAYIN DOĞRU SİTE
-https://iridescent-kulfi-ae75f5.netlify.app/ 
+BUDA SİTENİN LİNKİ İSMİNİ SONUNDAKİ NETLİFY.APP ADINA BAKMAYIN DOĞRU SİTE
+https://devredefteri-envanteri.netlify.app/
