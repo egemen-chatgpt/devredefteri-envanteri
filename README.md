@@ -22,3 +22,5 @@ Envanter kayıtları `localStorage` ile aynı cihazın aynı tarayıcı profilin
 
 Tanıma sonucu tahmindir. Envantere eklemeden önce komponent adını, kategorisini, adetini ve raf konumunu kontrol et.
 
+BU LİNK SİTENİN SON HALİDİR EĞER SORUN YAŞANIRSA LÜTFEN YAZMAKTAN ÇEKİNMEYİN
+https://devredefteri-envanteri.netlify.app/ 
