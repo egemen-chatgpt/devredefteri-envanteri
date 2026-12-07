@@ -39,6 +39,16 @@ function cleanText(value, maxLength, fallback) {
     : fallback;
 }
 
+function geminiErrorMessage(status) {
+  if (status === 400) return "Gemini isteği reddetti (400). Fotoğraf biçimini ve model isteğini kontrol et.";
+  if (status === 401) return "Gemini API anahtarı geçersiz. Netlify'daki GEMINI_API_KEY değerini kontrol et.";
+  if (status === 403) return "Bu Gemini anahtarının API erişimi yok. Google AI Studio'daki anahtarı ve proje erişimini kontrol et.";
+  if (status === 404) return "Gemini modeli bulunamadı (404). GEMINI_MODEL ayarını kontrol et.";
+  if (status === 429) return "Gemini kullanım sınırına ulaşıldı (429). Biraz bekleyip yeniden dene.";
+  if (status >= 500) return `Gemini hizmetinde geçici hata var (${status}). Biraz sonra yeniden dene.`;
+  return `Gemini isteği başarısız oldu (HTTP ${status}). API anahtarını ve model ayarını kontrol et.`;
+}
+
 export const config = {
   path: "/.netlify/functions/identify",
   rateLimit: {
@@ -132,12 +142,11 @@ export default async function identify(request) {
     );
 
     if (!response.ok) {
-      const status = response.status === 429 ? 429 : 502;
+      console.warn("Gemini generateContent returned HTTP", response.status);
       return json({
-        error: response.status === 429
-          ? "Gemini istek sınırına ulaşıldı. Biraz bekleyip yeniden dene."
-          : "Gemini şu anda fotoğrafı tanıyamadı. Anahtarı ve model ayarını kontrol et, sonra yeniden dene.",
-      }, status);
+        error: geminiErrorMessage(response.status),
+        code: `GEMINI_${response.status}`,
+      }, response.status === 429 ? 429 : 502);
     }
 
     const result = await response.json();
